@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Gerador de CTR</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  margin: 0;
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+.row {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.input-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+input, select, textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-top: 5px;
+}
+
+textarea {
+  resize: none;
+}
+
+button {
+  margin-top: 20px;
+  padding: 15px;
+  width: 100%;
+  border: none;
+  background: #007bff;
+  color: white;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+.card {
+  margin-top: 20px;
+  padding: 20px;
+  background: #fafafa;
+  border-radius: 10px;
+  border: 1px solid #eee;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📄 Gerador de CTR</h2>
+
+<div class="row">
+  <div class="input-group">
+    <label>Modo</label>
+    <select id="modo" onchange="alterarModo()">
+      <option value="imbulix">Imbulix</option>
+      <option value="cava">Cava</option>
+    </select>
+  </div>
+</div>
+
+<div id="cavaCard" class="card hidden">
+  <h3>📍 Dados da Obra</h3>
+
+  <div class="input-group">
+    <label>Origem</label>
+    <input type="text" id="origem" placeholder="Ex: Vivaz Connection Mooca">
+  </div>
+
+  <div class="input-group">
+    <label>Endereço</label>
+    <input type="text" id="endereco" placeholder="Rua Taquari, 1195...">
+  </div>
+</div>
+
+<div class="card">
+  <h3>🚚 Dados do Transporte</h3>
+
+  <div class="row">
+    <div class="input-group">
+      <label>Placa</label>
+      <input type="text" id="placa">
+    </div>
+
+    <div class="input-group">
+      <label>Data</label>
+      <input type="text" id="data">
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>🔢 CTRs</h3>
+  <textarea id="ctrs" rows="8" placeholder="Um número por linha..."></textarea>
+</div>
+
+<button onclick="gerar()">🚀 Gerar PDF</button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
